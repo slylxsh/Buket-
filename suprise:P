@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Very Important Question for Buket</title>
+    <style>
+        body {
+            background-color: #f9f5ff; /* Light lavender tint */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial Round', 'Segoe UI', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 30px;
+            border: 8px solid #B284BE; /* Your custom purple */
+            box-shadow: 0 15px 0 rgba(178, 132, 190, 0.3);
+            max-width: 450px;
+            position: relative;
+            z-index: 5;
+        }
+
+        h1 {
+            color: #4a4a4a;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .name-highlight {
+            color: #B284BE;
+            display: block;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .gif-container {
+            height: 250px;
+            margin-bottom: 25px;
+        }
+
+        img {
+            max-height: 100%;
+            border-radius: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 60px;
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        #yesBtn {
+            background-color: #B284BE;
+            color: white;
+            box-shadow: 0 4px 0 #8e629b;
+        }
+
+        #noBtn {
+            background-color: #ff6b6b;
+            color: white;
+            box-shadow: 0 4px 0 #d14d4d;
+            position: absolute;
+            white-space: nowrap;
+        }
+
+        /* Celebration Background Change */
+        .celebration-bg {
+            background-color: #B284BE !important;
+            transition: background-color 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1 id="questionText">
+            I'm not nervous, you're nervous... <br>
+            <span class="name-highlight">Buket</span>
+            Will you be my Valentine?
+        </h1>
+        
+        <div class="gif-container">
+            <img id="sbGif" src="https://media.giphy.com/media/l4FATJpd4LWgeruXY/giphy.gif" alt="SpongeBob Sweating">
+        </div>
+
+        <div class="buttons">
+            <button id="yesBtn">I'M READY!</button>
+            <button id="noBtn">Absolutely Not</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const gif = document.getElementById('sbGif');
+        const questionText = document.getElementById('questionText');
+        const body = document.body;
+
+        let yesScale = 1;
+
+        // The "No" Button Jumping Logic
+        const moveButton = () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+
+            // Slowly grow the Yes button to make it more tempting
+            yesScale += 0.15;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        };
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // The "Yes" Button Victory Logic
+        yesBtn.addEventListener('click', () => {
+            questionText.innerHTML = "VICTORY SCREECH!!! <br> <span class='name-highlight'>BEST DAY EVER!</span>";
+            
+            // Dancing SpongeBob GIF
+            gif.src = "https://media.giphy.com/media/nDSlfqf0gn5g4/giphy.gif";
+            
+            // UI cleanup
+            noBtn.style.display = 'none';
+            body.classList.add('celebration-bg');
+            yesBtn.style.transform = 'scale(1)';
+            yesBtn.style.backgroundColor = '#ffffff';
+            yesBtn.style.color = '#B284BE';
+            yesBtn.innerHTML = "I KNEW IT! 💜";
+        });
+    </script>
+</body>
+</html>
